@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>댕도돼</title>
 <style>
-:root{--ink:#3B2A20;--sub:#7A6558;--ground:#FFF6EA;--surface:#FFFFFF;--line:#F0E2D2;--primary:#9A6440}
+:root{--ink:#3B2A20;--sub:#7A6558;--ground:#FFF6EA;--surface:#FFFFFF;--line:#F0E2D2;--primary:#8E5D3C}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;letter-spacing:-0.2px;word-break:keep-all}
 main{max-width:760px;margin:0 auto;padding:28px 18px 64px}
@@ -21,14 +21,19 @@ th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vert
 th{background:#F6E6D6;font-weight:700;white-space:nowrap}
 nav ul{list-style:none;padding:0}
 nav li a{display:block;background:var(--surface);border-radius:16px;padding:14px 16px;margin:10px 0;color:var(--ink);font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(80,50,20,.07)}
+nav li a.privacy{color:var(--primary);font-weight:800;border:2px solid var(--primary)}
+.toc{background:var(--surface);border-radius:16px;padding:12px 16px;margin:18px 0}
+.toc ul{list-style:none;padding:0;margin:0;columns:2;column-gap:20px}
+.toc a{color:var(--ink);font-size:14.5px}
 footer{margin-top:40px;color:var(--sub);font-size:13px}
+footer a.privacy{color:var(--primary);font-weight:800}
 </style>
 </head>
 <body>
 <main>
 <header><a href="./">댕도돼</a></header>
-<h1>댕도돼</h1><p>반려견과 함께 갈 수 있는 식당 · 카페를 찾는 앱이에요.</p><nav><ul><li><a href="privacy.html">개인정보 처리방침</a></li><li><a href="terms.html">이용약관</a></li><li><a href="delete-account.html">댕도돼 계정 삭제 안내</a></li><li><a href="sources.html">정보 출처</a></li></ul></nav>
-<footer>댕도돼 · 문의 apecrodin@gmail.com</footer>
+<h1>댕도돼</h1><p>반려견과 함께 갈 수 있는 식당 · 카페를 찾는 앱이에요.</p><nav><ul><li><a class="privacy" href="privacy.html">댕도돼 개인정보 처리방침</a></li><li><a href="terms.html">이용약관</a></li><li><a href="delete-account.html">댕도돼 계정 삭제 안내</a></li><li><a href="sources.html">정보 출처</a></li></ul></nav>
+<footer><a class="privacy" href="privacy.html">개인정보 처리방침</a> · 댕도돼 · 문의 apecrodin@gmail.com</footer>
 </main>
 </body>
 </html>
