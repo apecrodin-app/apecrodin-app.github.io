@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>다가보개</title>
+    <script>
+      (function () {
+        var p = new URLSearchParams(location.search).get('p');
+        if (p && /^\/[\w\/-]{1,80}$/.test(p)) history.replaceState(null, '', '/try' + p);
+      })();
+    </script>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/try/favicon.ico"/></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> 이 페이지는 자바스크립트를 켜야 보여요. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+    <div id="kakao" style="display:none;position:fixed;inset:0;z-index:9;background:#fff;color:#000;font:16px/1.6 sans-serif;padding:24px;box-sizing:border-box;flex-direction:column;justify-content:center;gap:14px;text-align:center">
+      <b style="font-size:20px">사파리(인터넷 앱)에서 열어 주세요</b>
+      <span>카카오톡 안에서 열면 강아지 정보와 로그인이 남지 않아요.</span>
+      <a id="kakao-out" style="background:#000;color:#fff;padding:15px;text-decoration:none;font-weight:700">바깥 브라우저로 열기</a>
+      <span style="font-size:14px;color:#555">안 열리면 화면 구석의 점 세 개나 공유 단추에서 &quot;다른 브라우저로 열기&quot;를 골라 주세요.</span>
+      <button id="kakao-stay" type="button" style="background:none;border:0;padding:12px;font-size:14px;text-decoration:underline;color:#555">그냥 여기서 볼게요</button>
+    </div>
+    <script>
+      (function () {
+        if (!/KAKAOTALK/i.test(navigator.userAgent) || location.pathname.indexOf('/auth/') > 0) return;
+        try { if (sessionStorage.getItem('petapp.web.stay')) return; } catch (e) {}
+        var box = document.getElementById('kakao');
+        var out = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+        box.style.display = 'flex';
+        document.getElementById('kakao-out').href = out;
+        document.getElementById('kakao-stay').onclick = function () {
+          box.style.display = 'none';
+          try { sessionStorage.setItem('petapp.web.stay', '1'); } catch (e) {}
+        };
+        location.href = out;
+      })();
+    </script>
+  <script src="/try/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/try/_expo/static/js/web/__common-6570ce53c3de0d7521e793110687d8f8.js" defer></script><script src="/try/_expo/static/js/web/entry-c3cadfbd92918044254ae52c70ac1fe0.js" defer></script>
+</body>
+</html>
